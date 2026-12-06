@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- La API COM de Blackmagic registrada es de 64 bits: el proceso tiene que ser x64. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>AtemObsBridge</AssemblyName>
+    <RootNamespace>AtemObsBridge</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Generado desde la type library instalada con tools\Generar-InteropATEM.ps1 -->
+    <Reference Include="Interop.BMDSwitcherAPI">
+      <HintPath>lib\Interop.BMDSwitcherAPI.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="ComprobarInteropATEM" BeforeTargets="ResolveAssemblyReferences"
+          Condition="!Exists('$(MSBuildProjectDirectory)\lib\Interop.BMDSwitcherAPI.dll')">
+    <Error Text="Falta lib\Interop.BMDSwitcherAPI.dll. Instala 'ATEM Switchers' de Blackmagic y ejecuta: powershell -ExecutionPolicy Bypass -File tools\Generar-InteropATEM.ps1" />
+  </Target>
+
+</Project>

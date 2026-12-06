@@ -1,0 +1,13 @@
+# Compilación
+bin/
+obj/
+publish/
+*.user
+.vs/
+
+# Interop COM generado desde la API instalada de Blackmagic (tools\Generar-InteropATEM.ps1).
+# Depende de la versión de ATEM Switchers de cada PC: no se versiona.
+AtemObsBridge/lib/*.dll
+
+# Paquetes de release
+*.zip

@@ -1,0 +1,99 @@
+{
+  // Conexión al ATEM. "direccion" vacía = USB. Pon una IP (p. ej. "192.168.10.240") para usar la red.
+  "atem": {
+    "direccion": "",
+    "intervaloSondeoMs": 50
+  },
+
+  // obs-websocket v5 (OBS > Herramientas > Ajustes del servidor WebSocket). Contraseña vacía si la autenticación está desactivada.
+  "obs": {
+    "host": "127.0.0.1",
+    "puerto": 4455,
+    "contrasena": ""
+  },
+
+  // Botones 1-4, BLACK y STILL: input del ATEM -> nombre EXACTO de la escena en OBS.
+  // IDs: 1-4 = HDMI 1-4, 0 = BLACK, 3010 = STILL (Media Player 1), 1000 = Bars, 2001/2002 = Color 1/2.
+  "escenas": {
+    "1": "ESC1",
+    "2": "ESC2",
+    "3": "ESC3",
+    "4": "ESC4",
+    "0": "VOLVEMOS",
+    "3010": "COUNTER"
+  },
+
+  // Crea en OBS (vacías = negro) las escenas de "escenas" y "ftb" que no existan.
+  "crearEscenasQueFalten": true,
+
+  // Si OBS está en Modo Estudio, el Preview del ATEM se copia a la vista previa de OBS.
+  "previewAObs": true,
+
+  // CUT, AUTO, botones EFFECT y DURATION.
+  "transiciones": {
+    "cut": "Corte",                 // transición de OBS al pulsar CUT o un botón 1-4 en modo cut bus
+    "auto": "Desvanecimiento",      // transición de OBS al pulsar AUTO (si el efecto no tiene otra en "porEfecto")
+    "porEfecto": {                  // efecto elegido en el ATEM -> transición de OBS ("" = usar "auto")
+      "mix": "Desvanecimiento",
+      "dip": "",
+      "wipe": "",
+      "dve": "",
+      "stinger": "Stinger"
+    },
+    "usarDuracionDelAtem": true,    // botones DURATION (0.5/1.0/1.5/2.0) -> duración de la transición en OBS
+    "duracionAutoMs": 0             // si usarDuracionDelAtem = false; 0 = dejar la de OBS
+  },
+
+  // FTB: escena de OBS a la que se funde al pulsar FTB; al volver a pulsarlo regresa a la escena de Program.
+  "ftb": {
+    "escena": "NEGRO"
+  },
+
+  // KEY ON/OFF: muestra/oculta esta fuente de OBS (en todas las escenas que la contengan). "" = no hacer nada.
+  "key": {
+    "fuente": ""
+  },
+
+  // Monitorización: el ON/OFF de este canal de audio del ATEM activa/desactiva la monitorización (escucha en el PC)
+  // de TODAS las fuentes de audio de OBS. Ese canal deja de controlar audio (no ponerlo también en "audio.canales").
+  // tipoMonitor: "monitorYSalida" (se oye en el PC y sigue yendo a la emisión) o "soloMonitor" (¡no va a la emisión!).
+  "monitorizacion": {
+    "canal": "mic2",
+    "tipoMonitor": "monitorYSalida"
+  },
+
+  // PICTURE IN PICTURE: cada botón de esquina controla SU elemento de OBS, independiente de los demás.
+  //   - Pulsar una esquina -> SELECCIONA su elemento; el programa pone el ON/OFF del ATEM según esté visible u oculto.
+  //   - Pulsar ON / OFF -> muestra / oculta el elemento seleccionado (los demás no cambian).
+  // Los elementos se muestran/ocultan en todas las escenas que los contengan y mantienen su posición/tamaño de OBS.
+  // (Modo alternativo: deja "porEsquina" vacío y pon una sola "fuente" que se mueve a la esquina pulsada.)
+  "pip": {
+    "porEsquina": {
+      "arriba-izquierda": "arriba izq",
+      "arriba-derecha": "arriba der",
+      "abajo-izquierda": "abajo izq",
+      "abajo-derecha": "abajo der"
+    },
+    // Modo Estudio: llevar el cambio al aire con una transición (la de AUTO, con la duración del ATEM)
+    // sin cambiar las escenas de Program y vista previa. transicionAlQuitar = botón OFF, transicionAlPoner = botón ON.
+    "transicionAlQuitar": true,
+    "transicionAlPoner": true,
+    "fuente": "",
+    "moverAEsquina": true,
+    "margenPx": 40
+  },
+
+  // Audio: ON / OFF / AFV (y volumen ▲▼ / RESET) de cada canal del ATEM -> fuente de audio de OBS (silenciar/volumen).
+  // Canales: "1"-"4" = HDMI 1-4, "mic1", "mic2". "" = no hacer nada.
+  "audio": {
+    "canales": {
+      "1": "CAM1",
+      "2": "CAM2",
+      "3": "CAM3",
+      "4": "CAM4",
+      "mic1": "AUDIO CONSOLA",
+      "mic2": ""
+    },
+    "copiarVolumen": true
+  }
+}
